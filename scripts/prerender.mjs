@@ -44,7 +44,7 @@ const SITE = "https://almailfamily.com";
 /* --- the browser ---------------------------------------------------------- */
 const CANDIDATES = [
   process.env.CHROME,
-  "/opt/pw-browsers/chromium-1194/chrome-linux/chrome",
+  "/opt/pw-browsers/chromium",
   "/usr/bin/chromium", "/usr/bin/chromium-browser", "/usr/bin/google-chrome",
   "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
   "/Applications/Chromium.app/Contents/MacOS/Chromium",

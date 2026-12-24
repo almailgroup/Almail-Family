@@ -83,7 +83,7 @@ async function findPages(dir, prefix = "") {
     if (entry.name.startsWith(".") || entry.name === "node_modules") continue;
     const rel = prefix ? `${prefix}/${entry.name}` : entry.name;
     if (entry.isFile() && entry.name.endsWith(".html")) out.push(rel);
-    else if (entry.isDirectory() && !prefix && !["assets", "content", "partials", "scripts", "src"].includes(entry.name)) {
+    else if (entry.isDirectory() && (prefix || !["assets", "content", "partials", "scripts", "src"].includes(entry.name))) {
       out.push(...(await findPages(join(dir, entry.name), rel)));
     }
   }

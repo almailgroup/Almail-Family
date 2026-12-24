@@ -386,10 +386,10 @@
   .reading       { @apply mx-auto w-full max-w-[44rem]; }
 
   /* Reverse panel — ink block, paper text. Inverting it in dark mode would put
-     a glaring cream slab mid-page, so there it becomes a sunken panel instead,
-     held by accent rules. */
+     a glaring cream slab mid-page, so there it becomes a sunken panel instead.
+     Give it .sadu-edges and the weave holds it top and bottom. */
   .band-reverse {
-    @apply border-y-[3px] border-ink bg-ink text-invert;
+    @apply bg-ink text-invert;
   }
   .band-reverse .on-band {
     color: color-mix(in srgb, var(--c-invert) 62%, transparent);
@@ -397,7 +397,6 @@
   [data-theme="dark"] .band-reverse {
     background-color: var(--c-sunken);
     color: var(--c-ink);
-    border-color: var(--c-accent);
   }
   [data-theme="dark"] .band-reverse .on-band { color: var(--c-muted); }
 
@@ -425,26 +424,55 @@
     width: 2.5rem;
   }
 
-  /* An eight-point star between two rules — the divider a printer would set
-     between sections. Decorative, so it is hidden from assistive tech. */
-  .ornament {
-    @apply flex items-center justify-center gap-5 text-accent;
-  }
-  .ornament::before,
-  .ornament::after {
+  /* --- Sadu -----------------------------------------------------------------
+     The site's one ornament: strips woven by scripts/weave-sadu.mjs in the
+     manner of Kuwait's Bedouin weaving. Used in two places only — a selvedge
+     closing each page heading and the quotation, and the face of a journal
+     post that has no photograph. It carries strong colour into a page that is
+     otherwise paper and ink, which works because it is rare.
+
+     --t is the size of one thread in px. Keep it a whole number: the tiles are
+     drawn cell by cell, and a fraction leaves hairline gaps between repeats. */
+  .sadu-edge::after,
+  .sadu-edges::before,
+  .sadu-edges::after {
+    --t: 2;
     content: "";
-    @apply h-px max-w-32 flex-1 bg-line-2;
+    position: relative;   /* above the hero's engraving */
+    display: block;
+    height: calc(11px * var(--t));
+    background: url("../img/sadu-band.svg") center / calc(16px * var(--t)) 100% repeat-x;
   }
 
+  .sadu-panel {
+    --t: 3;
+    /* A shade across every other thread, so flat colour reads as cloth. */
+    background-image:
+      repeating-linear-gradient(to bottom, rgb(0 0 0 / 0.13) 0 1px, transparent 1px 3px),
+      var(--weave);
+    background-position: center;
+    background-size: auto, calc(var(--w) * var(--t)) calc(var(--h) * var(--t));
+    background-repeat: repeat, repeat-x;
+    background-color: var(--field);
+  }
+  /* --w and --h are the tile's threads; --field is its outermost dye, which
+     runs on to fill whatever height the card gives it. */
+  .sadu-events        { --weave: url("../img/sadu-events.svg");        --w: 40px; --h: 53px; --field: #8c2b25; }
+  .sadu-announcements { --weave: url("../img/sadu-announcements.svg"); --w: 24px; --h: 55px; --field: #1f1814; }
+  .sadu-articles      { --weave: url("../img/sadu-articles.svg");      --w: 24px; --h: 49px; --field: #6d1f1c; }
+  .sadu-photographs   { --weave: url("../img/sadu-photographs.svg");   --w: 20px; --h: 47px; --field: #8c2b25; }
+  /* The homepage's lead story, twice the size of the rest. */
+  @media (min-width: 48rem) { .sadu-panel-lg { --t: 5; } }
+
   /* --- Typography --------------------------------------------------------- */
-  /* Section label. The small oxblood square before it is the period tell —
-     a printer's mark leading the standfirst. */
+  /* Section label, led by a small oxblood lozenge — the motif at the centre of
+     the Sadu strip, reduced to a printer's mark. */
   .eyebrow {
     @apply font-display text-[11px] font-medium uppercase tracking-[0.2em] text-muted;
   }
   .eyebrow::before {
     content: "";
-    @apply me-2.5 inline-block h-[6px] w-[6px] translate-y-[-1px] bg-accent align-middle;
+    @apply me-2.5 inline-block h-[6px] w-[6px] translate-y-[-1px] rotate-45 bg-accent align-middle;
   }
 
   /* Arabic set alongside Latin.
@@ -913,6 +941,16 @@
      fades in from the top, the skyline rises from the bottom, and they meet in
      the middle of the banner without either crowding the other. */
   .hero-banner .geo-pattern { display: block; opacity: 0.55; }
+
+  /* Words standing on the engraving. The outlined button was transparent, so
+     arches ran through its label; it is filled with the paper now. The lede
+     gets a halo of the same paper, the way a map keeps a place-name clear of
+     the coastline under it — by day only: the grain lifts the night stock a
+     shade above its token, and the halo would show there as a smudge. */
+  .hero-banner .btn-outline:not(:hover) { background-color: var(--c-canvas); }
+  :root:not([data-theme="dark"]) .hero-banner .lede {
+    text-shadow: 0 0 4px var(--c-canvas), 0 0 8px var(--c-canvas), 0 0 12px var(--c-canvas);
+  }
   [data-theme="dark"] .hero-banner .geo-pattern { opacity: 0.75; }
 
   /* Hairline eight-point star tessellation (khatim) behind the hero.
@@ -1117,6 +1155,7 @@
   html, body { background: #fff !important; }
 
   #site-header, footer, .skyline, .skip-link,
+  .sadu-edge::after, .sadu-edges::before, .sadu-edges::after,
   [data-theme-toggle], [data-lang-toggle], [data-menu-toggle],
   [data-copy-link], .btn-primary, .btn-outline, .btn-icon, .btn-ghost,
   #lightbox { display: none !important; }

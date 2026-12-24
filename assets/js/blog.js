@@ -23,9 +23,17 @@
   }
 
   /* ---------------------------------------------------------------------------
-     Card media — a real cover image when one is supplied, otherwise a clean
-     monochrome monogram placeholder so the grid never looks broken.
+     Card media — a real cover image when one is supplied, otherwise a woven
+     panel: one Sadu draft per category (see scripts/weave-sadu.mjs), so the
+     grid is told apart at a glance and never looks unfinished.
      ------------------------------------------------------------------------ */
+  var WEAVES = {
+    "Events": "sadu-events",
+    "Announcements": "sadu-announcements",
+    "Articles": "sadu-articles",
+    "Photo Highlights": "sadu-photographs",
+  };
+
   function media(post, ratio) {
     if (post.image) {
       return (
@@ -37,10 +45,8 @@
       );
     }
     return (
-      '<div class="' + ratio + ' grid place-items-center border-b border-line bg-surface" aria-hidden="true">' +
-        '<span class="font-display text-[11px] font-medium uppercase tracking-[0.45em] text-muted">' +
-          u.escape(t("brand.family", "Almail")) + "</span>" +
-      "</div>"
+      '<div class="' + ratio + " sadu-panel " + (WEAVES[post.category] || "sadu-events") +
+        '" aria-hidden="true"></div>'
     );
   }
 
@@ -86,7 +92,7 @@
       '<article class="card card-hover group reveal md:col-span-2 lg:col-span-3">' +
         '<a href="/post/' + encodeURIComponent(post.slug) + '/" class="grid md:grid-cols-2">' +
           '<div class="md:border-b-0 md:border-e md:border-line">' +
-            media(post, "aspect-[16/10] md:aspect-auto md:h-full md:min-h-[20rem]") +
+            media(post, "aspect-[16/10] md:aspect-auto md:h-full md:min-h-[20rem] sadu-panel-lg") +
           "</div>" +
           '<div class="flex flex-col justify-center p-7 sm:p-10">' +
             '<div class="flex flex-wrap items-center gap-x-3 gap-y-2">' +

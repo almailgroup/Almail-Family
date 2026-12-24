@@ -2,7 +2,7 @@
    heritage.js — renders the family timeline from content/timeline.js
    -----------------------------------------------------------------------------
    A single hairline runs down the page; each entry hangs off it with a small
-   square marker. Stacks to a simple list on mobile, and mirrors in Arabic.
+   lozenge. Stacks to a simple list on mobile, and mirrors in Arabic.
    ========================================================================== */
 
 (function () {
@@ -16,7 +16,7 @@
       '<li class="relative ps-10 sm:ps-0 reveal" data-reveal-delay="' + Math.min(index, 6) * 60 + '">' +
         // Marker sits on the rail
         '<span class="absolute start-0 top-2 h-2.5 w-2.5 -translate-x-[4.5px] rtl:translate-x-[4.5px] ' +
-        'border border-ink bg-canvas sm:start-[8.5rem] sm:-translate-x-1/2 sm:rtl:translate-x-1/2" ' +
+        'rotate-45 border border-accent bg-canvas sm:start-[8.5rem] sm:-translate-x-1/2 sm:rtl:translate-x-1/2" ' +
         'aria-hidden="true"></span>' +
 
         '<div class="sm:grid sm:grid-cols-[7.5rem_1fr] sm:gap-x-12">' +

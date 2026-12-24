@@ -59,6 +59,7 @@ Almail-Family/
 ├── src/input.css           Design system source — tokens, components, motion
 ├── scripts/
 │   ├── build-partials.mjs  Copies partials/ into every page (≈40 lines)
+│   ├── weave-sadu.mjs      Draws the Sadu strips (npm run weave)
 │   └── stamp-assets.mjs    Fingerprints assets so caches can't go stale
 ├── package.json
 └── README.md
@@ -188,9 +189,19 @@ stock, body text at 10.7:1.
 | `muted` | `#7f6c56` | Meta text |
 | `accent` | `#7d2b28` | Oxblood: rules, marks, marginalia |
 
-The accent is deliberately rationed — the small square leading each section
-label, the growing underline on links, the pulled-quote rule, the ornament, and
-the mark under the current nav item. Nothing else.
+The accent is deliberately rationed — the small lozenge leading each section
+label, the timeline's markers, the growing underline on links, the pulled-quote
+rule, and the mark under the current nav item. Nothing else.
+
+**Sadu.** The one ornament is a set of woven strips in the manner of Kuwait's
+Bedouin weaving, drawn by `scripts/weave-sadu.mjs` from small editable drafts.
+`.sadu-edge` closes a section with the strip, `.sadu-edges` puts it top and
+bottom, and `.sadu-panel` fills the cover of a journal post that has no
+photograph — one draft per category. Its dyes are fixed, not themed: a textile
+keeps its colours at night. Keep it to those places; it works because it is
+rare. After changing a draft: `npm run weave && npm run build`.
+
+These are the site's own drawings, not copies of historical pieces.
 
 Use them as ordinary Tailwind utilities: `bg-canvas`, `text-ink-2`,
 `border-line`.
